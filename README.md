@@ -82,7 +82,7 @@ That's all. You do not need to install Python, Postgres, or anything else on you
 3. **Start everything** with one command:
 
    ```bash
-   docker-compose up --build
+   docker compose up --build
    ```
 
    The first run downloads images and installs Python packages; subsequent runs are fast.
@@ -152,7 +152,7 @@ curl http://localhost:8000/health
 Logs are structured JSON, one event per line. To follow the API container:
 
 ```bash
-docker-compose logs -f api
+docker compose logs -f api
 ```
 
 What to watch for:
@@ -173,7 +173,7 @@ API keys are never logged.
 The DB container exposes Postgres only on `127.0.0.1:5432`. To open a psql shell against it:
 
 ```bash
-docker-compose exec db psql -U postgres -d agentdb
+docker compose exec db psql -U postgres -d agentdb
 ```
 
 A useful starter query:
@@ -192,7 +192,7 @@ LIMIT 5;
 The tests mock the LLM, so they do not need a working MiniMax key. They do need the `db` container running.
 
 ```bash
-docker-compose exec api pytest -v
+docker compose exec api pytest -v
 ```
 
 The test suite creates a separate `agentdb_test` database inside the same Postgres container and truncates between tests; your real `agent_runs` table is left alone.
